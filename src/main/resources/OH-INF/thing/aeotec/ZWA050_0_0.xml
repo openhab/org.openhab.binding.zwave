@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thing:thing-descriptions bindingId="zwave"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+  xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0
+                      https://openhab.org/schemas/thing-description/v1.0.0">
+
+  <thing-type id="aeotec_ZWA050_00_000" listed="false">
+    <label>ZWA050 SmokeShield for Ei Smoke Detectors</label>
+    <description><![CDATA[
+SmokeShield for Ei Smoke Detectors<br /> <h1>Overview</h1><p>Enhance your smoke detector with cutting-edge connectivity. SmokeShield is a Z-Wave 800 series module designed specifically for Ei Electronics" 10-year smoke sensors (Ei650W and Ei650iW). Instantly alerts your Z-Wave smart home system in the event of a fire emergency, ensuring immediate response and maximum protection.</p><p><b>Note:</b> DSK, serial number and pin only on packaging. Take photos or do not throw away packaging.</p> <br /> <h2>Inclusion Information</h2><ol><li>Set your Z-Wave Controller into its 'Add Device' mode in order to add the product into your Z-Wave system. Refer to the Controller's manual if you are unsure of how to perform this step.</li><li>Make sure the product is powered.</li><li>Quickly click Action Button twice, it will quickly flash light for 30 seconds until it is added into the network. Led will on for 10 seconds after being assigned a NodeID.</li><li>If your Z-Wave Controller supports S2 encryption, enter the first 5 digits of DSK into your Controller's interface if /when requested. The DSK is printed on its housing.</li><li>If Adding fails, it will come back to breathing light; repeat steps 1 to 4. Contact us for further support if needed.</li><li>If Adding succeeds, it will turn to light. Now, this product is a part of your Z-Wave home control system. You can configure it and its automations via your Z-Wave system; please refer to your software's user guide for precise instructions.</li></ol><p><b>Note:</b></p><p>If Action Button is clicked again during the Classic Inclusion Learn Mode, the Classic Inclusion Learn Mode will exit. At the same time, Indicator Light will become breathing light</p> <br /> <h2>Exclusion Information</h2><ol><li>Set your Z-Wave Controller into its 'Remove Device' mode in order to remove the product from your Z-Wave system. Refer to the Controller's manual if you are unsure of how to perform this step.</li><li>Make sure the product is powered.</li><li>Quickly click Action Button twice.</li><li>If Removing fails, it will turn back to constantly light; repeat steps 1 to 3. </li><li>If Removing succeeds, it will become breathing light. Now, it is removed from Z-Wave network successfully</li></ol><p><br /></p> <br /> <h2>Wakeup Information</h2><p>Click Action Button once LED </p><p>- LED turn on<br />- turn on WakeUp device</p><p>Press and hold Action Button for 2 - 5 seconds</p><p>- LED will become solid for 10 seconds, then turn off when sensor goes to sleep.<br />- Wake Up Report - stays awake for 10 Seconds unless put to sleep by Wake Up No More Information frame or single Action button tap.</p><p><br /></p>
+    ]]></description>
+    <category>Battery</category>
+
+    <!-- CHANNEL DEFINITIONS -->
+    <channels>
+      <channel id="sensor_binary" typeId="sensor_binary">
+        <label>Binary Sensor</label>
+        <properties>
+          <property name="binding:*:OnOffType">COMMAND_CLASS_SENSOR_BINARY</property>
+        </properties>
+      </channel>
+      <channel id="alarm_smoke" typeId="alarm_smoke">
+        <label>Alarm (smoke)</label>
+        <properties>
+          <property name="binding:*:OnOffType">COMMAND_CLASS_ALARM;type=SMOKE</property>
+        </properties>
+      </channel>
+      <channel id="alarm_tamper" typeId="alarm_tamper">
+        <label>Alarm (tamper)</label>
+        <properties>
+          <property name="binding:*:OnOffType">COMMAND_CLASS_ALARM;type=BURGLAR, event=3</property>
+        </properties>
+      </channel>
+      <channel id="alarm_system" typeId="alarm_system">
+        <label>Alarm (system)</label>
+        <properties>
+          <property name="binding:*:OnOffType">COMMAND_CLASS_ALARM;type=SYSTEM</property>
+        </properties>
+      </channel>
+      <channel id="battery-level" typeId="system.battery-level">
+        <properties>
+          <property name="binding:*:PercentType">COMMAND_CLASS_BATTERY</property>
+        </properties>
+      </channel>
+    </channels>
+
+    <!-- DEVICE PROPERTY DEFINITIONS -->
+    <properties>
+      <property name="vendor">Aeotec Limited</property>
+      <property name="modelId">ZWA050</property>
+      <property name="manufacturerId">0371</property>
+      <property name="manufacturerRef">0002:0032</property>
+      <property name="dbReference">1707</property>
+      <property name="defaultAssociations">1</property>
+    </properties>
+
+    <!-- CONFIGURATION DESCRIPTIONS -->
+    <config-description>
+
+      <!-- GROUP DEFINITIONS -->
+      <parameter-group name="configuration">
+        <context>setup</context>
+        <label>Configuration Parameters</label>
+      </parameter-group>
+
+      <parameter-group name="association">
+        <context>link</context>
+        <label>Association Groups</label>
+      </parameter-group>
+
+      <!-- PARAMETER DEFINITIONS -->
+      <parameter name="config_1_1" type="integer" groupName="configuration">
+        <label>1: Enable/disable basic set</label>
+        <description><![CDATA[
+Enable/disable basic set to group 2<br /> <h1>Overview</h1><p><b>0</b>: Basic On &amp; Basic OFF enabled (Default)</p><p><b>1</b>: Basic On enabled</p><p><b>2</b>: Basic OFF enabled </p><p><br /></p>
+        ]]></description>
+        <default>0</default>
+        <options>
+          <option value="0">Basic On &amp; Basic OFF enabled (Default)</option>
+          <option value="1">Basic On enabled</option>
+          <option value="2">Basic OFF enabled</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_2_1" type="integer" groupName="configuration">
+        <label>2: Value of On-Command</label>
+        <description>Configures the value sent in the Basic Set "On" command to Group 2. (Default: 0xFF)</description>
+        <default>-1</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_3_1" type="integer" groupName="configuration">
+        <label>3: Value of Off-Command</label>
+        <description>Configures the value sent in the Basic Set "Off" command to Group 2. (Default: 0x00)</description>
+        <default>0</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_4_1" type="integer" groupName="configuration">
+        <label>4: Low Battery Threshold</label>
+        <description>Percentage (%). Sends a low battery report when the level drops below this threshold. (Default: 20%)</description>
+        <default>20</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_80_1" type="integer" groupName="configuration">
+        <label>80: Enable Binary Sensor Report</label>
+        <description><![CDATA[
+Enable Binary Sensor Report<br /> <h1>Overview</h1><p><b>0</b>: Disable binary sensor report for Group 1 and Group 3 (Default) </p><p><b>1</b>: Enable binary sensor report for Group 1 and Group 3 </p><p><br /></p>
+        ]]></description>
+        <default>0</default>
+        <options>
+          <option value="0">Disable binary sensor report for Group 1 and Group 3 (Default)</option>
+          <option value="1">Enable binary sensor report for Group 1 and Group 3</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_111_4" type="integer" groupName="configuration">
+        <label>111: Timed Detection Interval</label>
+        <description><![CDATA[
+Set how often to check the battery level and Ei header status in second<br /> <h1>Overview</h1><p><b>0</b>: Disable </p><p><b>1 - 864000</b>: Interval in<b> seconds</b> to check battery level and Ei header status. (Default: 86400 seconds / 24 hours)</p><p>As of 20261119 User Manual states minutes and Technical Documentation states seconds for this parameter. Device default after inclusion is 86400, thus following technical documentation here.</p><p><br /></p>
+        ]]></description>
+        <default>86400</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_252_1" type="integer" groupName="configuration">
+        <label>252: Lock Configuration Setting</label>
+        <description><![CDATA[
+Enable/disable to lock configuration parameters<br /> <h1>Overview</h1><p><b>0</b>: Disable (Default) </p><p><b>1</b>: Enable (Locks configuration parameters to prevent changes) </p><p><br /></p>
+        ]]></description>
+        <default>0</default>
+        <options>
+          <option value="0">Disable (Default)</option>
+          <option value="1">Enable (Locks configuration parameters to prevent changes)</option>
+        </options>
+      </parameter>
+
+      <!-- ASSOCIATION DEFINITIONS -->
+      <parameter name="group_1" type="text" groupName="association" multiple="true">
+        <label>1: Lifeline</label>
+        <description><![CDATA[
+Lifeline<br /> <h1>Overview</h1><p><b>Device Reset Locally Notification</b>: Issued when Factory Reset is performed.</p><p><b>Battery Report</b>: Issued when battery becomes low.</p><p><b>Notification Report</b>: Issued when smoke is detected (Smoke Alarm) or cleared.</p><p><b>Sensor Binary Report</b>: Issued when smoke is detected/cleared (if enabled).</p><p><br /></p>
+        ]]></description>
+        <multipleLimit>5</multipleLimit>
+      </parameter>
+
+      <parameter name="group_2" type="text" groupName="association" multiple="true">
+        <label>2: Control</label>
+        <description><![CDATA[
+Control<br /> <h1>Overview</h1><p><b>Basic Set</b>: Controls other devices (e.g., switches, dimmers) when smoke is detected.</p><p>- <b>Smoke Detected</b>: Sends Basic Set (Value 0xFF/On).</p><p>- <b>Smoke Cleared</b>: Sends Basic Set (Value 0x00/Off).</p><p><br /></p>
+        ]]></description>
+        <multipleLimit>5</multipleLimit>
+      </parameter>
+
+      <parameter name="group_3" type="text" groupName="association" multiple="true">
+        <label>3: Sensor Binary</label>
+        <description><![CDATA[
+Sensor Binary<br /> <h1>Overview</h1><p><b>Sensor Binary Report</b>: Sends a legacy binary report status to associated nodes when enabled by configuration 80.</p><p>- <b>Smoke/Tamper Detected</b>: Sends 0xFF.</p><p>- <b>Smoke/Tamper Cleared</b>: Sends 0x00.</p><p><br /></p>
+        ]]></description>
+        <multipleLimit>5</multipleLimit>
+      </parameter>
+
+      <!-- STATIC DEFINITIONS -->
+      <parameter name="node_id" type="integer" min="1" max="232" readOnly="true" required="true">
+        <label>Node ID</label>
+        <advanced>true</advanced>
+      </parameter>
+
+    </config-description>
+
+  </thing-type>
+
+</thing:thing-descriptions>

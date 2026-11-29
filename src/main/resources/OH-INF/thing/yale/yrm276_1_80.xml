@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thing:thing-descriptions bindingId="zwave"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+  xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0
+                      https://openhab.org/schemas/thing-description/v1.0.0">
+
+  <thing-type id="yale_yrm276_01_080" listed="false">
+    <label>YRM276 Yale Assure Lock for Andersen Patio Doors</label>
+    <description><![CDATA[
+Yale Assure Lock for Andersen Patio Doors<br /> <h1>Overview</h1><p>Yale Assure lock for Andersen doors with a compatible Z-Wave module installed, such as the AYR-MOD-ZW2-USA. This lock is found on Andersen's A-Series Hinged Patio Doors, E-Series Patio Doors (March 2018 and newer), Entry Doors, and Folding Patio Doors.</p><p>The lock offers:</p><ul><li>One Touch Locking</li><li>Key Free</li><li>Battery backup operation with a 9V battery</li><li>Monitor and control locked/unlocked state</li><li>Monitor door open/close state if the door position sensor is installed</li></ul> <br /> <h2>Inclusion Information</h2><ol><li>Enter the 4-8 digit master PIN code followed by the gear key</li><li>Press the 7 key followed by the gear key</li><li>Press the 1 key followed by the gear key</li></ol> <br /> <h2>Exclusion Information</h2><ol><li>Enter the 4-8 digit master PIN code followed by the gear key</li><li>Press the 7 key followed by the gear key</li><li>Press the 3 key followed by the gear key</li></ol> <br /> <h2>Wakeup Information</h2><p><br /></p>
+    ]]></description>
+    <category>Battery</category>
+
+    <!-- DEVICE PROPERTY DEFINITIONS -->
+    <properties>
+      <property name="vendor">ASSA ABLOY</property>
+      <property name="modelId">YRM276</property>
+      <property name="manufacturerId">0129</property>
+      <property name="manufacturerRef">8014:1600</property>
+      <property name="versionMin">1.80</property>
+      <property name="versionMax">32.0</property>
+      <property name="dbReference">1706</property>
+      <property name="defaultAssociations">1</property>
+    </properties>
+
+    <!-- CONFIGURATION DESCRIPTIONS -->
+    <config-description>
+
+      <!-- GROUP DEFINITIONS -->
+      <parameter-group name="configuration">
+        <context>setup</context>
+        <label>Configuration Parameters</label>
+      </parameter-group>
+
+      <parameter-group name="association">
+        <context>link</context>
+        <label>Association Groups</label>
+      </parameter-group>
+
+      <!-- PARAMETER DEFINITIONS -->
+      <parameter name="config_1_0" type="integer" groupName="configuration">
+        <label>1: Volume</label>
+        <description><![CDATA[
+Volume of audio when operating the lock<br /> <h1>Overview</h1><p>"Silent" does not affect the audio volume when accessing menu/setup functions.</p>
+        ]]></description>
+        <default>2</default>
+        <options>
+          <option value="1">High</option>
+          <option value="2">Low</option>
+          <option value="3">Silent</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_2_0" type="integer" groupName="configuration">
+        <label>2: Auto Relock</label>
+        <description><![CDATA[
+<br /> <h1>Overview</h1><p><br /></p>
+        ]]></description>
+        <default>0</default>
+        <options>
+          <option value="0">Disable</option>
+          <option value="255">Enable</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_3_0" type="integer" groupName="configuration">
+        <label>3: Auto Relock Time</label>
+        <description>Relock time in seconds</description>
+        <default>30</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_4_0" type="integer" groupName="configuration">
+        <label>4: Wrong Code Limit</label>
+        <description><![CDATA[
+Number of incorrect codes attempts that will trigger a lockout<br /> <h1>Overview</h1><p>Only the master code will unlock the door during a lockout.</p>
+        ]]></description>
+        <default>5</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_5_0" type="integer" groupName="configuration">
+        <label>5: Language</label>
+        <description><![CDATA[
+Language of the spoken audio when operating the lock<br /> <h1>Overview</h1><p><br /></p>
+        ]]></description>
+        <default>1</default>
+        <options>
+          <option value="1">English</option>
+          <option value="2">Spanish</option>
+          <option value="3">French</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_7_0" type="integer" groupName="configuration">
+        <label>7: Lockout Time</label>
+        <description><![CDATA[
+Lockout duration when triggered by incorrect code entries<br /> <h1>Overview</h1><p>Only the master code will unlock the door during a lockout.</p>
+        ]]></description>
+        <default>60</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_8_0" type="integer" groupName="configuration">
+        <label>8: Operating Mode</label>
+        <description><![CDATA[
+Sets the operating mode of the lock<br /> <h1>Overview</h1><p><b>Normal:</b> User and master PINs accepted on the keypad<br /><b>Vacation:</b> Only master PIN accepted on the keypad<br /><b>Privacy:</b> No PINs accepted on the keypad (only manual locking or remote/app operation)<br /><br /><b>WARNING: </b>Privacy mode can effectively lock you out of the door.</p>
+        ]]></description>
+        <default>0</default>
+        <options>
+          <option value="0">Normal</option>
+          <option value="1">Vacation</option>
+          <option value="2">Privacy</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_11_0" type="integer" groupName="configuration">
+        <label>11: One Touch Locking</label>
+        <default>0</default>
+        <options>
+          <option value="0">Disable</option>
+          <option value="255">Enable</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_12_0" type="integer" groupName="configuration">
+        <label>12: Privacy Button</label>
+        <default>0</default>
+        <options>
+          <option value="0">Disable</option>
+          <option value="255">Enable</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_15_0" type="integer" groupName="configuration">
+        <label>15: Reset to Factory Defaults</label>
+        <default>0</default>
+        <options>
+          <option value="0">Normal Operation</option>
+          <option value="1">Reset to Factory Defaults</option>
+        </options>
+      </parameter>
+
+      <parameter name="config_18_0" type="integer" groupName="configuration">
+        <label>18: Door Propped Time Limit</label>
+        <description><![CDATA[
+Time until the door propped alarm triggers, in 10 second increments<br /> <h1>Overview</h1><p>Values are in 10 second increments, e.g. 2 = 20 seconds. Setting to 0 means no limit (alarm will not be triggered).</p>
+        ]]></description>
+        <default>0</default>
+        <limitToOptions>false</limitToOptions>
+      </parameter>
+
+      <parameter name="config_19_0" type="integer" groupName="configuration">
+        <label>19: Door Propped Alarm</label>
+        <default>0</default>
+        <options>
+          <option value="0">Disable</option>
+        </options>
+      </parameter>
+
+      <!-- ASSOCIATION DEFINITIONS -->
+      <parameter name="group_1" type="text" groupName="association" multiple="true">
+        <label>1: Lifeline</label>
+        <description>Lifeline</description>
+        <multipleLimit>1</multipleLimit>
+      </parameter>
+
+      <!-- STATIC DEFINITIONS -->
+      <parameter name="node_id" type="integer" min="1" max="232" readOnly="true" required="true">
+        <label>Node ID</label>
+        <advanced>true</advanced>
+      </parameter>
+
+    </config-description>
+
+  </thing-type>
+
+</thing:thing-descriptions>
