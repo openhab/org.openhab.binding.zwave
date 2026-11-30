@@ -342,7 +342,7 @@ Reaction to General Alarm<br /> <h1>Overview</h1><p>This parameter determines ho
           <option value="0">Ignore</option>
           <option value="1">Turn ON</option>
           <option value="2">Turn OFF</option>
-          <option value="40">Flash</option>
+          <option value="3">Flash</option>
         </options>
       </parameter>
 
