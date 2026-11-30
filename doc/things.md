@@ -3,7 +3,6 @@ layout: documentation
 title: Things Summary - ZWave
 ---
 
-{% include base.html %}
 
 # Things Supported by the Z-Wave Binding
 
