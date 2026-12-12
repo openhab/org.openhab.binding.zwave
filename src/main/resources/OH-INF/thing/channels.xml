@@ -31,6 +31,7 @@
         </state>
     </channel-type>
     
+    <!-- Battery Alarm Channel -->
     <channel-type id="alarm_battery">
         <item-type>Switch</item-type>
         <label>Low battery alarm</label>
